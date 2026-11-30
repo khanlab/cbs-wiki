@@ -9,7 +9,7 @@ The stack is based on the containerized neuroimaging software provided by [Neuro
 
 ## Using modules
 
-A module sets up your environment (paths, variables) so that a specific version of a program is ready to use. A few modules are loaded by default when you log in (see [below](#VDI-and-SLURM-differences)); everything else is loaded only when you ask for it.
+A module sets up your environment (paths, variables) so that a specific version of a program is ready to use. Some modules are loaded by default when you log in (see [below](#VDI-and-SLURM-differences)); everything else is loaded only when you ask for it.
 
 > [!Warning] Do not unload the `apptainer` module
 > The `apptainer` module is loaded by default on both the VDI and SLURM, because the software modules (Neurodesk containers) need it to run. Unloading it, for example with `module purge`, will break other modules.
@@ -45,7 +45,7 @@ module list                      # check what is loaded
 
 ## VDI and SLURM differences
 
-- **VDI:** the [commonly used software](#Commonly-used-software) below is loaded automatically when you log in, together with `apptainer` and the disk usage tools `dua` and `gdu`. You can load or unload modules on top of it.
+- **VDI:** the [commonly used software](#Commonly-used-software) below is loaded automatically when you log in, together with `apptainer` and the disk usage tools `dua` and `gdu`. You can load or unload modules as needed.
 - **SLURM:** only `apptainer` is loaded by default. Load the other modules you need **inside your job script**, rather than relying on what was loaded when you submitted the job:
 
   ```bash
@@ -63,7 +63,7 @@ module list                      # check what is loaded
 
 ## Commonly used software
 
-These tools are loaded by default on the VDI. On SLURM, load the ones you need in your job script. Run `module spider <module>` to see the installed versions.
+These tools are loaded by default on the VDI. On SLURM, load the ones you need in your job script.
 
 | Software | Module | Used for |
 |---|---|---|
@@ -74,12 +74,14 @@ These tools are loaded by default on the VDI. On SLURM, load the ones you need i
 | [dcm2niix](https://github.com/rordenlab/dcm2niix) | `dcm2niix` | DICOM to NIfTI conversion |
 | [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | `freesurfer` | Cortical reconstruction and surface-based analysis |
 | [FSL](https://fsl.fmrib.ox.ac.uk/fsl/) | `fsl` | MRI, fMRI, and diffusion analysis |
+| [Globus Connect Personal](https://www.globus.org/globus-connect-personal) | `globus` | Data transfer between systems |
 | [ITK-SNAP](http://www.itksnap.org/) | `itksnap` | Image segmentation and visualization |
 | [MATLAB](https://www.mathworks.com/products/matlab.html) | `matlab` | Numerical computing and scripting |
 | [MRIcroGL](https://www.nitrc.org/projects/mricrogl/) | `mricrogl` | Image viewing and 3D rendering |
-| [MRtrix3](https://www.mrtrix.org/) | `mrtrix` | Diffusion MRI analysis and tractography |
+| [MRtrix3](https://www.mrtrix.org/) | `mrtrix3` | Diffusion MRI analysis and tractography |
 | [RStudio](https://posit.co/products/open-source/rstudio/) | `rstudio` | R programming environment |
 | [3D Slicer](https://www.slicer.org/) | `slicer` | Medical image visualization and analysis |
+| [Visual Studio Code](https://code.visualstudio.com/) | `code` | Code editor |
 
 Many more tools are available: run `module avail` to see them all.
 
